@@ -12,6 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # LOOK CLONE STUDIO en iabros.cl/look/ (se compila desde su repo en cada publicación)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compilar LOOK CLONE STUDIO en public/look
+        run: |
+          git clone --depth 1 https://github.com/OOMAAA/look-clone-studio /tmp/look
+          npm ci --prefix /tmp/look/frontend --no-audit --no-fund
+          npm run build --prefix /tmp/look/frontend
+          mkdir -p public/look
+          cp -r /tmp/look/frontend/dist/. public/look/
       - uses: withastro/action@v4
   deploy:
     needs: build
